@@ -41,3 +41,6 @@ Project descriptions and test status are supported by the public [GitHub profile
 
 Update project demonstrations when their public repositories or tests change. Add verified credentials only. Never include private participant data, contact information, credentials or proprietary material. Review mobile and desktop layout and rerun the tests before publishing.
 
+
+### Hero background
+The decorative video is an original procedural illustration of a thermal measurement field, not recorded experimental data or conference footage. It is generated with `scripts/render_hero.py` (Python, NumPy, FFmpeg; pass the path to the FFmpeg binary). The silent H.264 clip loops seamlessly over ten seconds and has a lightweight still poster; reduced-motion preferences are respected and motion can be paused. All hero assets are local to this repository.
