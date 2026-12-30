@@ -38,7 +38,9 @@ class PortfolioTest(unittest.TestCase):
     def test_privacy_invariants(self):
         self.assertNotIn('mailto:',self.raw)
         self.assertNotIn('tel:',self.raw)
-        self.assertNotIn('<script',self.raw)
+        self.assertEqual(self.raw.count('<script'),1)
+        self.assertIn('<script src="assets/hero-motion.js" defer></script>',self.raw)
+        self.assertTrue((ROOT/'assets/hero-motion.js').is_file())
         self.assertNotIn('Rheem',self.raw)
         self.assertIn('synthetic data',self.raw)
     def test_pages_configuration(self):
