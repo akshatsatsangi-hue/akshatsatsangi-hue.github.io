@@ -4,3 +4,16 @@
 @media(max-width:700px){.wrap{width:calc(100% - 36px)}.nav{align-items:flex-start;flex-direction:column;padding-block:15px;gap:14px}.navlinks{width:100%;gap:9px 17px}.navlinks a{padding-block:5px}.hero{padding:44px 0 50px}.hero-grid,.project-grid,.skills-grid,.research-grid,.credential-grid{grid-template-columns:1fr}.hero-grid{gap:30px}.section{padding-block:44px}.section-head{align-items:start;flex-direction:column;gap:10px}.timeline li{grid-template-columns:1fr;gap:7px}.timeline h3 span{display:block;margin-top:3px}.footer-grid{gap:7px;flex-direction:column}.hero-panel{padding:22px}.skills-grid article,.research-card{padding:22px}.contact{padding:38px 0}.button{min-height:44px}.project-art{padding:18px 32px}.project-art svg{max-height:120px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 @media print{.masthead,.actions,.contact,.footer-grid a,.skip{display:none}.wrap{width:100%}.hero,.research,.skills{background:#fff;color:#172b37}.hero h1 em,.intro,.intro strong{color:#172b37}.hero-panel{display:none}.hero-grid{display:block}.section,.hero{padding:16px 0}.project-grid{display:block}.project{break-inside:avoid;margin-bottom:12px}.project-art{display:none}.section h2{font-size:24px}.project-body{padding:12px}.credential-grid,.research-grid{display:block}a{text-decoration:none}}
+
+/* Original cinematic measurement-field loop, behind the existing hero. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0e222f url('hero-thermal-poster.jpg') center/cover no-repeat}
+.hero-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,34,47,.94) 0%,rgba(14,34,47,.84) 35%,rgba(14,34,47,.36) 75%,rgba(14,34,47,.30));pointer-events:none}
+.hero-panel{background:rgba(27,57,73,.88)}
+.motion-toggle{position:absolute;right:clamp(18px,3vw,40px);bottom:13px;border:1px solid rgba(187,209,217,.55);border-radius:5px;padding:5px 9px;background:#132e40;color:#dce7ea;font:600 .75rem var(--font);cursor:pointer;z-index:1}
+.motion-toggle[hidden]{display:none}
+.motion-toggle:hover{background:#284758}
+.motion-toggle:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media(max-width:700px){.hero::after{background:rgba(14,34,47,.75)}.hero-motion{object-position:70% center}.hero{padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){.hero-motion,.motion-toggle{display:none!important}}
+@media print{.hero{background:#fff}.hero::after,.hero-motion,.motion-toggle{display:none}}
